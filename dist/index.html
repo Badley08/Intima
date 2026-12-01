@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr" id="html-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Intima — Ton journal personnel</title>
+  <meta name="description" content="Un journal personnel pour noter tes pensées, suivre ton humeur et garder tes écrits privés, même hors ligne.">
+
+  <!-- Les URL relatives permettent un déploiement sur tout domaine ou sous-chemin. -->
+  <link rel="canonical" href="./">
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Intima — Ton journal personnel">
+  <meta property="og:description" content="Un espace doux, rien que pour toi. Écris en paix, sans jugement, sans trace.">
+  <meta property="og:url" content="./">
+  <meta property="og:image" content="assets/icons/icon-512x512.png">
+  <meta property="og:site_name" content="Intima">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@intima_app">
+  <meta name="twitter:title" content="Intima — Ton journal personnel">
+  <meta name="twitter:description" content="Ton refuge numérique. Chiffré, privé, exportable. Rien n'est stocké en ligne.">
+  <meta name="twitter:image" content="assets/icons/icon-512x512.png">
+
+  <!-- Favicon & PWA Icons -->
+  <link rel="icon" type="image/png" href="assets/icons/icon-192x192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-512x512.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Thème mobile -->
+  <meta name="theme-color" content="#8d5a48">
+  <meta name="msapplication-TileColor" content="#8d5a48">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Intima">
+
+  <!-- Robots -->
+  <meta name="robots" content="index, follow">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Intima — Journal Intime Féminin",
+    "description": "Un journal personnel multilingue avec suivi d'humeur et accès hors ligne.",
+    "url": "./",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "iOS, Android, Web",
+    "offers": { "@type": "Offer", "price": "0" },
+    "image": "assets/icons/icon-512x512.png"
+  }
+  </script>
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="icon-lock-open" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7-2M12 14v3"/></symbol>
+    <symbol id="icon-feather-pointed" viewBox="0 0 24 24"><path d="M20 4C13 3 6 8 5 15l-1 5 5-1c7-1 12-8 11-15Z"/><path d="m4 20 9-9m-3 3 3 1m1-5 3 1"/></symbol>
+    <symbol id="icon-book-open" viewBox="0 0 24 24"><path d="M12 6C9 3 5 4 3 5v14c3-1 6-1 9 2 3-3 6-3 9-2V5c-2-1-6-2-9 1Zm0 0v15"/></symbol>
+    <symbol id="icon-magnifying-glass" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h14"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7m7-7H3"/></symbol>
+    <symbol id="icon-face-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.3 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></symbol>
+    <symbol id="icon-face-sad-tear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 16s1.3-2 4-2 4 2 4 2M9 9h.01M15 9h.01"/><path d="M17 10c0 1-.7 2-1.5 2S14 11 14 10s1.5-3 1.5-3 1.5 2 1.5 3Z"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.5 8.5c0 5-8.5 11-8.5 11s-8.5-6-8.5-11A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8.5 2.5Z"/></symbol>
+    <symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M20 4C11 4 5 7 5 14a6 6 0 0 0 6 6c7 0 9-7 9-16Z"/><path d="M4 21c3-5 7-8 12-11"/></symbol>
+    <symbol id="icon-fire" viewBox="0 0 24 24"><path d="M13 3c1 5-4 5-2 10 1-2 3-3 4-5 3 3 5 6 4 9a7 7 0 0 1-14 0c0-4 3-8 8-14Z"/><path d="M12 14c2 2 2 4 0 6-2-1-3-3-2-5"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/></symbol>
+    <symbol id="icon-spa" viewBox="0 0 24 24"><path d="M12 20v-8m0 2C7 14 5 10 5 6c4 0 7 2 7 7m0-1c0-5 3-8 7-8 0 4-2 8-7 9M6 20h12"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 12h4"/></symbol>
+    <symbol id="icon-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7 1.5 1.5 0 0 1 1-2.8h2a4 4 0 0 0 4-4c0-4-4-7.5-9-7.5Z"/><path d="M7.5 11h.01M10 7.5h.01M15 8h.01"/></symbol>
+    <symbol id="icon-chart-simple" viewBox="0 0 24 24"><path d="M4 20V12h4v8m4 0V5h4v15m4 0V9h4v11M2 20h20"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-file-export" viewBox="0 0 24 24"><path d="M13 3H5v18h14v-8M13 3v5h5m-5-5 6 5m-7 6h9m-4-4 4 4-4 4"/></symbol>
+    <symbol id="icon-file-import" viewBox="0 0 24 24"><path d="M13 3H5v18h14v-8M13 3v5h5m-5-5 6 5m-4 7H6m4-4-4 4 4 4"/></symbol>
+    <symbol id="icon-gear" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+    <symbol id="icon-arrow-rotate-left" viewBox="0 0 24 24"><path d="M4 10V4m0 6h6M5 9a8 8 0 1 1-1 7"/></symbol>
+    <symbol id="icon-pen" viewBox="0 0 24 24"><path d="m4 20 4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Zm10-13 3 3"/></symbol>
+    <symbol id="icon-tags" viewBox="0 0 24 24"><path d="m3 12 9-9h8v8l-9 9-8-8Z"/><circle cx="16" cy="7" r="1"/></symbol>
+    <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="icon-thumbtack" viewBox="0 0 24 24"><path d="m8 3 8 0-1 6 3 3v2H6v-2l3-3-1-6Zm4 11v7"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16m-10 4v7m4-7v7M6 7l1 14h10l1-14M9 7V4h6v3"/></symbol>
+    <symbol id="icon-user-pen" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21a7 7 0 0 1 14 0m-1-5 6-6 2 2-6 6-3 1 1-3Z"/></symbol>
+    <symbol id="icon-user-plus" viewBox="0 0 24 24"><circle cx="8" cy="7" r="4"/><path d="M1 21a7 7 0 0 1 14 0m5-12v8m-4-4h8"/></symbol>
+    <symbol id="icon-wifi" viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0m-9 3a4 4 0 0 1 6 0m-3 4h.01"/></symbol>
+    <symbol id="icon-wifi-slash" viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 12a9 9 0 0 1 7-2m2 2 3 0m-9 3a4 4 0 0 1 3-1m-1 5h.01M3 3l18 18"/></symbol>
+    <symbol id="icon-tag" viewBox="0 0 24 24"><path d="M3 12 12 3h8v8l-9 9-8-8Z"/><circle cx="16" cy="7" r="1"/></symbol>
+    <symbol id="icon-chart-line" viewBox="0 0 24 24"><path d="M3 20V4m0 16h18M6 15l5-5 4 3 6-7m-5 0h5v5"/></symbol>
+    <symbol id="icon-cloud-arrow-up" viewBox="0 0 24 24"><path d="M7 18H6a4 4 0 1 1 1-7.9A6 6 0 0 1 18 9a4 4 0 0 1 0 8h-1m-5 3v-8m-3 3 3-3 3 3"/></symbol>
+    <symbol id="icon-pen-to-square" viewBox="0 0 24 24"><path d="M13 4H4v16h16v-9m-8 5 2.5-.5L21 9l-3-3-6.5 6.5L11 15Zm5-8 3 3"/></symbol>
+    <symbol id="icon-xmark" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-user-tie" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0m-8-9 2 3-2 4-2-4 2-3Z"/></symbol>
+    <symbol id="icon-mug-hot" viewBox="0 0 24 24"><path d="M4 9h13v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Zm13 2h2a2 2 0 0 1 0 4h-2M8 6c-2-2 2-2 0-4m5 4c-2-2 2-2 0-4"/></symbol>
+    <symbol id="icon-circle-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></symbol>
+    <symbol id="icon-triangle-exclamation" viewBox="0 0 24 24"><path d="M10 4 2 19h20L14 4a2 2 0 0 0-4 0Zm2 5v4m0 3h.01"/></symbol>
+  </svg>
+  <!-- Écran de mot de passe -->
+  <div id="password-screen" class="screen">
+    <div class="password-container">
+      <div class="lock-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-lock"></use></svg></div>
+      <h2 id="password-title">Crée ton compte Intima</h2>
+      <p id="password-subtitle">Choisis un nom d'utilisateur et un mot de passe.</p>
+      <div id="account-mode-buttons" class="account-mode-buttons">
+        <button type="button" id="create-account-mode" class="btn-secondary active">Créer un compte</button>
+        <button type="button" id="sign-in-mode" class="btn-secondary">J'ai déjà un compte</button>
+      </div>
+      <div id="account-username-step" class="account-step" hidden>
+        <label id="account-username-label" for="account-username">Nom d'utilisateur</label>
+        <input type="text" id="account-username" class="password-input" placeholder="3 à 24 lettres, chiffres, _ ou -" maxlength="24" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+        <p id="account-username-error" class="account-error" role="alert" hidden></p>
+        <button type="button" id="account-continue" class="btn-primary">Continuer</button>
+        <button type="button" id="account-back-to-mode" class="text-button">Retour</button>
+      </div>
+      <div id="account-password-step" class="account-step" hidden>
+        <input type="password" id="password-input" class="password-input" placeholder="Mot de passe" autocomplete="new-password">
+        <input type="password" id="password-confirm" class="password-input" placeholder="Confirme ton mot de passe" style="display:none;" autocomplete="new-password">
+        <p id="account-error" class="account-error" role="alert" hidden></p>
+        <button id="password-btn" class="btn-primary">Créer mon compte</button>
+        <button type="button" id="account-back-to-username" class="text-button">Retour</button>
+        <p id="password-error" style="color: #ff4444; margin-top: 1rem; display: none;"></p>
+      </div>
+      <button type="button" id="switch-account" class="text-button" hidden>Se connecter à un autre compte</button>
+    </div>
+  </div>
+
+  <!-- Écran d'accueil : choix du pseudo + langue -->
+  <div id="welcome-screen" class="screen">
+    <div class="container">
+      <div class="logo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-feather-pointed"></use></svg> Intima</div>
+      <p class="subtitle">Un espace à toi, pour faire le point et écrire sans pression.</p>
+      <div class="setup-progress" aria-live="polite">
+        <span id="setup-progress-label">Étape 1 sur 4</span>
+        <div class="setup-progress-track"><span id="setup-progress-bar"></span></div>
+      </div>
+      <section class="tour-card setup-step active" data-setup-step="0" aria-live="polite">
+        <div class="tour-icon"><svg class="icon" viewBox="0 0 24 24" id="tour-icon" aria-hidden="true"><use href="#icon-book-open"></use></svg></div>
+        <p class="tour-count" id="tour-count">01 / 03</p>
+        <h2 id="tour-title">Un journal qui t'appartient</h2>
+        <p id="tour-description">Tes pensées restent privées et disponibles hors ligne sur cet appareil.</p>
+        <div class="tour-controls">
+          <button type="button" id="tour-back" class="btn-secondary" aria-label="Étape précédente"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-left"></use></svg></button>
+          <button type="button" id="tour-next" class="btn-secondary">Suivant <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
+          <button type="button" id="tour-skip" class="text-button">Passer la visite</button>
+        </div>
+      </section>
+      <section class="setup-card">
+        <div class="setup-step" data-setup-step="1" hidden>
+          <h2 id="profile-step-title">Préparons ton espace</h2>
+          <div class="form-group">
+            <label for="user-alias">Comment veux-tu qu'on t'appelle ?</label>
+            <input type="text" id="user-alias" placeholder="Ton prénom ou un surnom" maxlength="30" autocomplete="nickname">
+          </div>
+          <div class="language-switcher">
+            <label for="lang-select">Langue / Language / Idioma</label>
+            <select id="lang-select">
+              <option value="fr">Français</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+          </div>
+          <div class="setup-nav">
+            <button type="button" class="btn-secondary" data-setup-back>Retour</button>
+            <button type="button" class="btn-primary" data-setup-next>Continuer <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
+          </div>
+        </div>
+        <div class="setup-step" data-setup-step="2" hidden>
+          <h2 id="checkin-step-title">Ton premier point du jour</h2>
+          <p class="privacy-note">Les entrées synchronisées dans Firebase sont stockées sans chiffrement. Ton mot de passe est géré par Firebase Authentication et n'est jamais écrit dans Firestore.</p>
+          <div class="setup-mood" data-mood-picker="setup">
+            <p>Comment te sens-tu aujourd'hui ? <span>(facultatif)</span></p>
+            <div class="moods setup-moods">
+              <button type="button" data-mood-option data-mood-key="joy" data-onboarding-mood="joy" aria-label="Bien" aria-pressed="false">😊</button>
+              <button type="button" data-mood-option data-mood-key="sadness" data-onboarding-mood="sadness" aria-label="Triste" aria-pressed="false">😢</button>
+              <button type="button" data-mood-option data-mood-key="love" data-onboarding-mood="love" aria-label="Aimée" aria-pressed="false">🥰</button>
+              <button type="button" data-mood-option data-mood-key="peace" data-onboarding-mood="peace" aria-label="En paix" aria-pressed="false">🕊️</button>
+              <button type="button" data-mood-option data-mood-key="fire" data-onboarding-mood="fire" aria-label="Énergique" aria-pressed="false">🔥</button>
+              <button type="button" data-mood-option data-mood-key="star" data-onboarding-mood="star" aria-label="Inspirée" aria-pressed="false">⭐</button>
+            </div>
+            <div class="custom-mood-tools">
+              <div class="custom-mood-list" data-custom-mood-list role="group" aria-label="Mes emojis personnalisés"></div>
+              <div class="custom-mood-add-row">
+                <label data-custom-mood-label for="setup-custom-mood-emoji">Ton emoji</label>
+                <input id="setup-custom-mood-emoji" data-custom-mood-input type="text" maxlength="16" placeholder="😊" autocomplete="off" aria-label="Ton emoji personnalisé">
+                <button type="button" data-custom-mood-add aria-label="Ajouter cet emoji" title="Ajouter cet emoji"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-plus"></use></svg></button>
+              </div>
+              <p class="custom-mood-error" data-custom-mood-error role="alert" hidden></p>
+            </div>
+            <label for="setup-reflection">Comment s'est passée ta journée ? <span>(facultatif)</span></label>
+            <textarea id="setup-reflection" rows="3" placeholder="Quelques mots pour commencer…"></textarea>
+          </div>
+          <div class="setup-nav">
+            <button type="button" class="btn-secondary" data-setup-back>Retour</button>
+            <button type="button" class="btn-primary" data-setup-next>Continuer <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
+          </div>
+        </div>
+        <div class="setup-step" data-setup-step="3" hidden>
+          <h2 id="reminder-step-title">Ton rappel quotidien</h2>
+          <div class="reminder-setup">
+            <div>
+              <strong>Un petit rappel pour écrire</strong>
+              <p>Choisis l'heure. Le rappel quotidien est facultatif.</p>
+            </div>
+            <label class="reminder-time-label" for="reminder-time">Heure</label>
+            <input id="reminder-time" type="time" value="19:00">
+            <button type="button" id="enable-notifications-btn" class="btn-secondary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bell"></use></svg> Autoriser les notifications</button>
+            <p id="notification-help" class="helper-text">Sur iPhone, ajoute Intima à l'écran d'accueil et autorise les notifications. Un rappel local est affiché lorsque l'app peut s'exécuter.</p>
+          </div>
+          <div class="setup-nav">
+            <button type="button" class="btn-secondary" data-setup-back>Retour</button>
+            <button id="start-btn" class="btn-primary">Créer mon espace <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Écran du journal -->
+  <div id="journal-screen" class="screen">
+    <header>
+      <h1 id="greeting">Bienvenue</h1>
+      <div class="toolbar">
+        <button id="theme-btn" class="btn-icon" title="Changer de thème" aria-label="Changer de thème"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-palette"></use></svg></button>
+        <button id="stats-btn" class="btn-icon" title="Statistiques" aria-label="Statistiques"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chart-simple"></use></svg></button>
+        <button id="new-entry-btn" class="btn-icon" title="Nouvelle entrée" aria-label="Nouvelle entrée"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-plus"></use></svg></button>
+        <button id="export-btn" class="btn-icon" title="Exporter" aria-label="Exporter"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-file-export"></use></svg></button>
+        <button id="import-btn" class="btn-icon" title="Importer" aria-label="Importer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-file-import"></use></svg></button>
+        <button id="settings-btn" class="btn-icon" title="Paramètres" aria-label="Paramètres"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-gear"></use></svg></button>
+      </div>
+    </header>
+
+    <!-- Barre de recherche et filtres -->
+    <div class="search-filter-bar">
+      <input type="text" id="search-box" class="search-box" placeholder="Rechercher dans ton journal...">
+      <button id="clear-filters-btn" class="btn-icon" title="Effacer les filtres" aria-label="Effacer les filtres"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-rotate-left"></use></svg></button>
+    </div>
+
+    <p id="cloud-status" class="cloud-status" role="status">Journal enregistré sur cet appareil</p>
+    <section class="daily-checkin">
+      <div>
+        <p class="eyebrow">Ton point du jour</p>
+        <h2>Comment te sens-tu aujourd'hui ?</h2>
+      </div>
+      <button id="daily-checkin-btn" class="btn-secondary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-pen"></use></svg> Raconter ma journée</button>
+    </section>
+
+    <div class="filter-tags" id="filter-tags">
+      <!-- Les tags de filtrage apparaîtront ici dynamiquement -->
+    </div>
+
+    <!-- Panel de statistiques -->
+    <div id="stats-panel" class="stats-panel">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">Entrées totales</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-month">0</div>
+        <div class="stat-label">Ce mois-ci</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-mood" aria-label="Humeur dominante">😊</div>
+        <div class="stat-label">Humeur dominante</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-streak">0</div>
+        <div class="stat-label">Jours consécutifs</div>
+      </div>
+    </div>
+
+    <div id="entries-container" class="entries-grid">
+      <!-- Les entrées apparaîtront ici -->
+    </div>
+
+    <!-- Modal Nouvelle Entrée / Modification -->
+    <div id="entry-modal" class="modal">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h2 id="modal-title">Nouvelle entrée</h2>
+        
+        <input type="text" id="entry-title" placeholder="Un titre doux...">
+        <div class="daily-reflection-field">
+          <label for="entry-reflection">Comment s'est passée ta journée ?</label>
+          <textarea id="entry-reflection" rows="3" placeholder="Ce qui t'a fait du bien, ce qui a été difficile…"></textarea>
+        </div>
+        <textarea id="entry-content" placeholder="Écris ce que tu ressens... sans filtre, sans peur."></textarea>
+        
+        <!-- Tags personnalisés -->
+        <div class="tags-input-container">
+          <label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-tags"></use></svg> Tags (sépare-les par des virgules)</label>
+          <input type="text" id="entry-tags" placeholder="joie, amour, rêve, projet...">
+        </div>
+
+        <!-- Sélecteur d'humeur -->
+        <div class="mood-selector" data-mood-picker="entry">
+          <span>Comment te sens-tu ?</span>
+          <div class="moods">
+            <button type="button" data-mood-option data-mood-key="joy" data-mood="joy" class="mood-btn" aria-label="Bien" aria-pressed="false">😊</button>
+            <button type="button" data-mood-option data-mood-key="sadness" data-mood="sadness" class="mood-btn" aria-label="Triste" aria-pressed="false">😢</button>
+            <button type="button" data-mood-option data-mood-key="love" data-mood="love" class="mood-btn" aria-label="Aimée" aria-pressed="false">🥰</button>
+            <button type="button" data-mood-option data-mood-key="peace" data-mood="peace" class="mood-btn" aria-label="En paix" aria-pressed="false">🕊️</button>
+            <button type="button" data-mood-option data-mood-key="fire" data-mood="fire" class="mood-btn" aria-label="Énergique" aria-pressed="false">🔥</button>
+            <button type="button" data-mood-option data-mood-key="star" data-mood="star" class="mood-btn" aria-label="Inspirée" aria-pressed="false">⭐</button>
+            <button type="button" data-mood-option data-mood-key="moon" data-mood="moon" class="mood-btn" aria-label="Fatiguée" aria-pressed="false">😴</button>
+            <button type="button" data-mood-option data-mood-key="flower" data-mood="flower" class="mood-btn" aria-label="Reconnaissante" aria-pressed="false">🌸</button>
+          </div>
+          <div class="custom-mood-tools">
+            <div class="custom-mood-list" data-custom-mood-list role="group" aria-label="Mes emojis personnalisés"></div>
+            <div class="custom-mood-add-row">
+              <label data-custom-mood-label for="entry-custom-mood-emoji">Ton emoji</label>
+              <input id="entry-custom-mood-emoji" data-custom-mood-input type="text" maxlength="16" placeholder="😊" autocomplete="off" aria-label="Ton emoji personnalisé">
+              <button type="button" data-custom-mood-add aria-label="Ajouter cet emoji" title="Ajouter cet emoji"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-plus"></use></svg></button>
+            </div>
+            <p class="custom-mood-error" data-custom-mood-error role="alert" hidden></p>
+          </div>
+        </div>
+
+        <!-- Upload d'image -->
+        <div class="image-upload-section">
+          <label for="entry-image" class="image-upload-label">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-image"></use></svg> Ajouter une photo souvenir (optionnel)
+          </label>
+          <input type="file" id="entry-image" accept="image/*" style="display: none;">
+          <div id="image-preview" class="image-preview"></div>
+        </div>
+
+        <button id="save-entry-btn" class="btn-primary">Enregistrer mon entrée <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg></button>
+      </div>
+    </div>
+
+    <!-- Modal Lecture d'entrée -->
+    <div id="read-modal" class="modal">
+      <div class="modal-content read-modal-content">
+        <button class="modal-close">&times;</button>
+        <div class="entry-actions">
+          <button id="pin-entry-btn" class="action-btn" title="Épingler" aria-label="Épingler"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-thumbtack"></use></svg></button>
+          <button id="edit-entry-btn" class="action-btn" title="Modifier" aria-label="Modifier"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-pen"></use></svg></button>
+          <button id="delete-entry-btn" class="action-btn delete-btn" title="Supprimer" aria-label="Supprimer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-trash"></use></svg></button>
+        </div>
+        
+        <h2 id="read-title">Titre</h2>
+        <div id="read-date" class="read-date"></div>
+        <div id="read-mood" class="read-mood"></div>
+        <div id="read-reflection" class="entry-reflection"></div>
+        <div id="read-tags" class="read-tags"></div>
+        <div id="read-image" class="read-image"></div>
+        <div id="read-content" class="read-content"></div>
+      </div>
+    </div>
+
+    <!-- Modal Thèmes -->
+    <div id="theme-modal" class="modal">
+      <div class="modal-content small-modal">
+        <button class="modal-close">&times;</button>
+        <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-palette"></use></svg> Choisis ton ambiance</h2>
+        <div class="theme-selector">
+          <button class="theme-option" data-theme="default">
+            <div class="theme-preview" style="background: linear-gradient(135deg, #fec6d8, #f8a5c2)"></div>
+            <span>Rose Doux</span>
+          </button>
+          <button class="theme-option" data-theme="dark">
+            <div class="theme-preview" style="background: linear-gradient(135deg, #2a1328, #4a1942)"></div>
+            <span>Nuit Étoilée</span>
+          </button>
+          <button class="theme-option" data-theme="ocean">
+            <div class="theme-preview" style="background: linear-gradient(135deg, #a8e6cf, #7fcbb3)"></div>
+            <span>Océan Calme</span>
+          </button>
+          <button class="theme-option" data-theme="sunset">
+            <div class="theme-preview" style="background: linear-gradient(135deg, #ffd1a9, #ffb088)"></div>
+            <span>Coucher de Soleil</span>
+          </button>
+          <button class="theme-option" data-theme="lavender">
+            <div class="theme-preview" style="background: linear-gradient(135deg, #e0c3fc, #c39bff)"></div>
+            <span>Lavande Rêveuse</span>
+          </button>
+          <button class="theme-option" data-theme="cherry">
+            <div class="theme-preview" style="background: linear-gradient(135deg, #ffadad, #ffd6a5)"></div>
+            <span>Cerise Sucrée</span>
+          </button>
+          <button class="theme-option" data-theme="noir">
+            <div class="theme-preview" style="background: linear-gradient(135deg, #050505, #242426)"></div>
+            <span>Noir</span>
+          </button>
+          <button class="theme-option" data-theme="graphite">
+            <div class="theme-preview" style="background: linear-gradient(135deg, #111315, #34393d)"></div>
+            <span>Graphite</span>
+          </button>
+          <button class="theme-option" data-theme="midnight">
+            <div class="theme-preview" style="background: linear-gradient(135deg, #090d18, #202943)"></div>
+            <span>Minuit</span>
+          </button>
+          <button class="theme-option" data-theme="forest-night">
+            <div class="theme-preview" style="background: linear-gradient(135deg, #07120e, #1d392e)"></div>
+            <span>Forêt nocturne</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Paramètres -->
+    <div id="settings-modal" class="modal">
+      <div class="modal-content small-modal">
+        <button class="modal-close">&times;</button>
+        <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-gear"></use></svg> Paramètres</h2>
+        <div class="settings-list">
+          <button type="button" id="settings-theme-btn" class="settings-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-palette"></use></svg> Choisir un thème</button>
+          <label class="settings-language-label" for="journal-lang-select">Langue / Language / Idioma
+            <select id="journal-lang-select" class="settings-btn">
+              <option value="fr">Français</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+          </label>
+          <label class="settings-language-label" for="accent-color-input">Couleur d'accent
+            <input id="accent-color-input" class="settings-btn" type="color" value="#8d5a48">
+          </label>
+          <label class="settings-language-label" for="font-style-select">Style de texte
+            <select id="font-style-select" class="settings-btn">
+              <option value="system">Net</option>
+              <option value="rounded">Arrondi</option>
+              <option value="serif">Sérif</option>
+            </select>
+          </label>
+          <label class="settings-language-label" for="text-size-select">Taille du texte
+            <select id="text-size-select" class="settings-btn">
+              <option value="normal">Normale</option>
+              <option value="large">Grande</option>
+              <option value="larger">Très grande</option>
+            </select>
+          </label>
+          <label class="settings-language-label" for="density-select">Espacement des cartes
+            <select id="density-select" class="settings-btn">
+              <option value="comfortable">Confortable</option>
+              <option value="compact">Compact</option>
+            </select>
+          </label>
+          <label class="settings-toggle" for="reduce-motion-input">
+            <input id="reduce-motion-input" type="checkbox">
+            Réduire les animations
+          </label>
+          <button id="change-password-btn" class="settings-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-lock"></use></svg> Changer le mot de passe</button>
+          <button id="change-alias-btn" class="settings-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-user-pen"></use></svg> Changer de petit nom</button>
+          <button id="lock-journal-btn" class="settings-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-lock"></use></svg> Verrouiller le journal</button>
+          <div class="settings-divider"></div>
+          <button id="offline-status-btn" class="settings-btn info-btn">
+            <span id="offline-indicator"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-wifi"></use></svg></span> Mode hors ligne : <span id="offline-status">Actif</span>
+          </button>
+          <button id="clear-cache-btn" class="settings-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-trash"></use></svg> Vider le cache</button>
+          <div class="settings-divider"></div>
+          <a href="https://karlito2.netlify.app" target="_blank" rel="noopener noreferrer" class="settings-btn link-btn">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-user-tie"></use></svg> Mon Portfolio
+          </a>
+          <a href="https://ko-fi.com/karlito08" target="_blank" class="settings-btn link-btn">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-mug-hot"></use></svg> Me soutenir sur Ko-fi
+          </a>
+          <div class="settings-divider"></div>
+          <button id="about-btn" class="settings-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-circle-info"></use></svg> À propos</button>
+          <button id="delete-all-btn" class="settings-btn danger-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-triangle-exclamation"></use></svg> Tout supprimer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal À propos -->
+    <div id="about-modal" class="modal">
+      <div class="modal-content small-modal">
+        <button class="modal-close">&times;</button>
+        <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-feather-pointed"></use></svg> À propos d'Intima</h2>
+        <div class="about-content">
+          <p><strong>Version:</strong> 2.0 Enhanced</p>
+          <p><strong>Créé par:</strong> <a href="https://karlito2.netlify.app" target="_blank" rel="noopener noreferrer">Karlito08</a></p>
+          <p style="margin-top: 1rem;">Les entrées sont chiffrées localement. Firebase les stocke en clair et contrôle leur accès avec les règles de sécurité.</p>
+          <p style="margin-top: 1rem;"><strong>Fonctionnalités :</strong></p>
+          <ul style="text-align: left; margin-left: 1.5rem; margin-top: 0.5rem;">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg> Entrées locales chiffrées</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg> Mode hors ligne</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg> Import/Export sécurisé</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg> 10 thèmes et plusieurs réglages</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg> Statistiques et suivi quotidien</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg> Tags et recherche</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg> Support multimédia</li>
+          </ul>
+          <p style="margin-top: 1rem; font-size: 0.9rem; color: #888;">
+            Seul le hash du mot de passe est conservé sur cet appareil. Le mot de passe lui-même n'est jamais envoyé à Firebase.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicateur de connexion -->
+    <div id="connection-indicator" class="connection-indicator">
+      <span id="connection-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-wifi"></use></svg></span>
+      <span id="connection-text">En ligne</span>
+    </div>
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navigation principale">
+      <button type="button" data-nav-action="journal" aria-label="Journal" aria-current="page">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-book-open"></use></svg>
+        <span data-nav-label>Journal</span>
+      </button>
+      <button type="button" data-nav-action="search" aria-label="Rechercher" aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-magnifying-glass"></use></svg>
+        <span data-nav-label>Rechercher</span>
+      </button>
+      <button type="button" data-nav-action="add" class="bottom-nav-add" aria-label="Écrire une entrée">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-plus"></use></svg>
+        <span data-nav-label>Écrire</span>
+      </button>
+      <button type="button" data-nav-action="stats" aria-label="Statistiques" aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chart-simple"></use></svg>
+        <span data-nav-label>Stats</span>
+      </button>
+      <button type="button" data-nav-action="settings" aria-label="Réglages" aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-gear"></use></svg>
+        <span data-nav-label>Réglages</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Easter Egg Zone (clique 5 fois dans le coin) -->
+  <div id="easter-egg-trigger" style="position: fixed; bottom: 10px; right: 10px; width: 30px; height: 30px; opacity: 0; cursor: pointer;"></div>
+  <div id="easter-egg-message" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); z-index: 1000; text-align: center;">
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star"></use></svg> Tu as trouvé le secret !</h3>
+    <p>Continue d'écrire, tu es incroyable !</p>
+    <button onclick="document.getElementById('easter-egg-message').style.display='none'" class="btn-primary" style="margin-top: 1rem;">Merci</button>
+  </div>
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

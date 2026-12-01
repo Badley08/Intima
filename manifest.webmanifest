@@ -1,11 +1,13 @@
 {
-  "name": "Intima — Journal Intime",
+  "name": "Intima — Journal personnel",
   "short_name": "Intima",
-  "description": "Un journal intime sécurisé, beau et personnel.",
-  "start_url": "/Intima/",
+  "description": "Un journal personnel privé, avec suivi d'humeur et accès hors ligne.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f4e3ff",
-  "theme_color": "#6a3093",
+  "background_color": "#fbf8f4",
+  "theme_color": "#8d5a48",
   "icons": [
     {
       "src": "assets/icons/icon-192x192.png",
